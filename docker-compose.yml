@@ -23,6 +23,7 @@ services:
       start_period: 30s
 
   web:
+    image: alexthwane/django-notes-app:${IMAGE_TAG:-latest}
     build: .
     container_name: notes-web
     restart: unless-stopped
