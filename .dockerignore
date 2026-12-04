@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+**/__pycache__
+*.pyc
+db.sqlite3
+mynotes/node_modules
+mynotes/src
+mynotes/public
+Jenkinsfile
+README.md
