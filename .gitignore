@@ -25,3 +25,5 @@ yarn-error.log*
 
 # secrets (copy .env.example to .env)
 .env
+elastic.pem
+free.pem
