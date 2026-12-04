@@ -11,7 +11,7 @@ RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt mysqlclient
 
 
 # ---------- Stage 2: slim runtime image ----------
-FROM python:3.9-slim-bookworm
+FROM python:3.12-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
