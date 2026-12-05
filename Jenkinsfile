@@ -192,7 +192,7 @@ stage('Deploy') {
                 attempt=1
 
                 while [ "$attempt" -le 12 ]; do
-                    if curl -fsS http://localhost/rollback-test-fail >/dev/null; then
+                    if curl -fsS http://localhost/ >/dev/null; then
                         HEALTHY=true
                         break
                     fi
