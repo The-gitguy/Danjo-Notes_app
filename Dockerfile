@@ -1,5 +1,5 @@
 # ---------- Stage 1: build wheels (needs a compiler for mysqlclient) ----------
-FROM python:3.12-slim-bookworm AS builder
+FROM python:3.12-slim-trixie AS builder
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends gcc pkg-config default-libmysqlclient-dev \
@@ -7,17 +7,18 @@ RUN apt-get update \
 
 WORKDIR /wheels
 COPY requirements.txt .
-RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt mysqlclient==2.2.4
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 
 
 # ---------- Stage 2: slim runtime image ----------
-FROM python:3.12-slim-bookworm
+FROM python:3.12-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 # Only the MySQL client *runtime* library, no compiler
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends libmariadb3 \
     && rm -rf /var/lib/apt/lists/*
 

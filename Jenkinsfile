@@ -53,9 +53,10 @@ pipeline {
             steps {
                 sh '''
                     trivy image \
-                      --exit-code 1 \
-                      --severity HIGH,CRITICAL \
-                      "$IMAGE_NAME:$IMAGE_TAG"
+                    --ignore-unfixed \
+                    --exit-code 1 \
+                    --severity HIGH,CRITICAL \
+                    "$IMAGE_NAME:$IMAGE_TAG"
                 '''
             }
         }

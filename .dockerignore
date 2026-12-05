@@ -11,3 +11,13 @@ mynotes/src
 mynotes/public
 Jenkinsfile
 README.md
+.git
+.env
+.env.*
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pem
+free.pem
+.pytest_cache/
